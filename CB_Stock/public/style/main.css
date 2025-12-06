@@ -1,0 +1,102 @@
+/* public/styles/main.css */
+
+:root {
+    --cb-blue-dark: #004d80; 
+    --cb-yellow: #ffc107;     
+    --cb-white: #ffffff;
+    --cb-text: #333333;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: var(--cb-text);
+}
+
+header {
+    background-color: var(--cb-blue-dark);
+    color: var(--cb-white);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    color: var(--cb-yellow); 
+}
+
+/* Boutons */
+.btn {
+    padding: 10px 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    margin: 5px;
+    transition: background-color 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--cb-yellow);
+    color: var(--cb-blue-dark);
+}
+
+.btn-primary:hover {
+    background-color: #ffda6a; 
+}
+
+.btn-danger {
+    background-color: #dc3545; 
+    color: var(--cb-white);
+}
+
+.btn-nav {
+    background-color: var(--cb-blue-dark);
+    color: var(--cb-white);
+    width: 100%;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+/* Layout de l'application (Dashboard) */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr; 
+    gap: 20px;
+    padding: 20px;
+}
+
+.container {
+    background: var(--cb-white);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+th {
+    background-color: #f8f9fa; 
+    color: var(--cb-text);
+}
+
+input[type="text"], input[type="password"], input[type="number"], select {
+    padding: 10px;
+    margin: 8px 0;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}

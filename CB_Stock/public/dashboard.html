@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CB Constructions - Dashboard</title>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+    <div id="app-screen">
+        <header>
+            <h1 id="app-title">Gestion Stock CB</h1>
+            <button class="btn btn-danger" onclick="logout()">Déconnexion</button>
+        </header>
+
+        <div class="grid-layout">
+            <nav class="container">
+                <button class="btn btn-nav" onclick="showPage('home')">🏠 Accueil</button>
+                
+                <button class="btn btn-nav admin-only" onclick="showPage('chantiers')">🏗️ Gestion Chantiers</button>
+                <button class="btn btn-nav admin-only" onclick="showPage('stock-manage')">✏️ Modifier Stock</button>
+                <button class="btn btn-nav admin-only" onclick="showPage('transfert-manage')">📋 Gestion Transferts</button>
+                
+                <hr>
+                
+                <button class="btn btn-nav" onclick="showPage('stock')">📦 Voir le Stock</button>
+                <button class="btn btn-nav" onclick="showPage('transfert')">🚚 Faire un Transfert</button>
+                <button class="btn btn-nav" onclick="showPage('historique')">📜 Historique</button>
+            </nav>
+
+            <main id="main-content">
+                
+                <div id="page-home" class="container">
+                    <h2>Tableau de bord</h2>
+                    <p>Bienvenue. Votre rôle actuel est : <strong id="current-role"></strong></p>
+                    </div>
+
+                <div id="page-chantiers" class="container hidden">
+                    <h2>Gestion des Chantiers / Dépôts</h2>
+                    <div class="form-group">
+                        <input type="text" id="new-chantier-name" placeholder="Nom du chantier">
+                        <button class="btn btn-primary" onclick="addChantier(document.getElementById('new-chantier-name').value)">Ajouter Chantier</button>
+                    </div>
+                    <table id="table-chantiers">
+                        <thead><tr><th>Nom</th><th>Action</th></tr></thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+
+                <div id="page-stock" class="container hidden">
+                    <h2>État du Stock</h2>
+                    <table id="table-stock">
+                        <thead><tr><th>ID</th><th>Nom</th><th>Chantier Actuel</th><th>Quantité</th></tr></thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+                
+                </main>
+        </div>
+    </div>
+    
+    <script>
+        // On affiche le rôle actuel pour le tableau de bord
+        document.getElementById('current-role').textContent = localStorage.getItem('userRole');
+    </script>
+    <script type="module" src="scripts/firebase.js"></script>
+    <script type="module" src="scripts/app.js"></script>
+</body>
+</html>

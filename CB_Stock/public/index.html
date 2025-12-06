@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CB Constructions - Connexion</title>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <link rel="stylesheet" href="styles/main.css"> 
+</head>
+<body>
+
+    <header>
+        <h1>CB Constructions</h1>
+    </header>
+
+    <div id="login-screen" class="container" style="max-width: 450px; margin: 80px auto; text-align: center;">
+        <h2>Accès au Système de Gestion de Stock</h2>
+        <p>Veuillez choisir votre profil d'accès :</p>
+        
+        <div style="margin: 30px 0;">
+            <button class="btn btn-nav" style="width: 80%;" onclick="simulateLogin('user')">👷 Accès Utilisateur</button>
+        </div>
+        
+        <div style="border-top: 1px solid #eee; padding-top: 20px;">
+            <h3>🔑 Connexion Administrateur</h3>
+            <input type="text" id="admin-user" placeholder="Identifiant" value="admin">
+            <input type="password" id="admin-pass" placeholder="Mot de passe" value="admin123">
+            <button class="btn btn-primary" style="width: 80%;" onclick="simulateLogin('admin')">Accès Administrateur</button>
+            <p id="login-error" style="color:red; margin-top: 10px; display:none;">Identifiants incorrects.</p>
+        </div>
+    </div>
+    
+    <script type="module" src="scripts/firebase.js"></script>
+    <script type="module" src="scripts/app.js"></script>
+</body>
+</html>
